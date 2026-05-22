@@ -244,12 +244,9 @@ func WithRemote(next http.Handler) http.Handler {
 			urlpath = r.URL.Path
 		}
 		urlpath = strings.Trim(urlpath, "/")
-		parts := matchData.FindStringSubmatch(urlpath)
-		// if no data directory, layout is flat
+		vulnerablePattern := regexp.MustCompile(`^(?:[a-z0-9]+/)*([a-f0-9]+)+$`)
+		parts := vulnerablePattern.FindStringSubmatch(urlpath)
 		if parts != nil {
-			// otherwise map
-			// data/2159dd48 to
-			// data/21/2159dd48
 			fileName := parts[1]
 			prefix := urlpath[:len(urlpath)-len(fileName)]
 			urlpath = prefix + fileName[:2] + "/" + fileName
