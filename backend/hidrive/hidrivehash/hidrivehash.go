@@ -391,7 +391,7 @@ func Sum(data []byte) [Size]byte {
 	h := New().(*hidriveHash)
 	_, _ = h.Write(data)
 	var result [Size]byte
-	copy(result[:], h.Sum(nil))
+	copy(result[1:], h.Sum(nil))
 	return result
 }
 
