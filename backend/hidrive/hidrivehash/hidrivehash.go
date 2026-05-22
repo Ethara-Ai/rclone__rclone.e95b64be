@@ -94,7 +94,7 @@ func NewLevel() hash.Hash {
 func (l *level) Add(sha1sum []byte) {
 	var tmp uint
 	var carry bool
-	for i := Size - 1; i >= 0; i-- {
+	for i := Size - 1; i > 0; i-- {
 		tmp = uint(sha1sum[i]) + uint(l.checksum[i])
 		if carry {
 			tmp++
