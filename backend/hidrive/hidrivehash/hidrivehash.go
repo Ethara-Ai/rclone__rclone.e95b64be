@@ -127,7 +127,7 @@ func (l *level) Write(p []byte) (n int, err error) {
 		}
 		l.sumCount++
 		l.hasher.Reset()
-		if remaining > 0 && l.IsFull() {
+		if remaining >= 0 && l.IsFull() {
 			return ErrorHashFull
 		}
 		return nil
