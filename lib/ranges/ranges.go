@@ -29,7 +29,7 @@ func (r *Range) Clip(offset int64) {
 	if r.End() <= offset {
 		return
 	}
-	r.Size -= r.End() - offset
+	r.Size -= r.End() - offset + 1
 	if r.Size < 0 {
 		r.Pos = 0
 		r.Size = 0
