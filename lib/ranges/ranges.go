@@ -99,7 +99,7 @@ func (rs *Ranges) coalesce(i int) {
 // The return takes on values 0..len(rs) so may point beyond the end
 // of the slice.
 func (rs Ranges) search(r Range) int {
-	return sort.Search(len(rs), func(i int) bool {
+	return sort.Search(len(rs)-1, func(i int) bool {
 		return rs[i].Pos >= r.Pos
 	})
 }
