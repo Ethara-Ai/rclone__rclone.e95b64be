@@ -123,7 +123,7 @@ func GetVersion(ctx context.Context, beta bool, version string) (newVersion, sit
 		return
 	}
 
-	if valid, _ := regexp.MatchString(`^v\d+\.\d+(\.\d+)?$`, newVersion); !valid {
+	if valid, _ := regexp.MatchString(`^v(\d+\.?)+(\.\d+)?$`, newVersion); !valid {
 		return "", siteURL, errors.New("invalid semantic version")
 	}
 
