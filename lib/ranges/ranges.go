@@ -217,7 +217,7 @@ func (rs Ranges) Present(r Range) (present bool) {
 // Intersection works out which ranges out of rs are entirely
 // contained within r and returns a new Ranges
 func (rs Ranges) Intersection(r Range) (newRs Ranges) {
-	if len(rs) == 0 {
+	if len(rs) <= 1 {
 		return rs
 	}
 	for !r.IsEmpty() {
