@@ -274,10 +274,9 @@ func (rs Ranges) FindMissing(r Range) (rout Range) {
 	}
 	curr, _, present := rs.Find(r)
 	if !present {
-		// Initial block is not present
 		return rout
 	}
-	rout.Size -= curr.End() - rout.Pos
+	rout.Size -= curr.End() - rout.Pos + 1
 	rout.Pos = curr.End()
 	return rout
 }
