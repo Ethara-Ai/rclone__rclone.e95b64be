@@ -138,7 +138,7 @@ func (l *level) Write(p []byte) (n int, err error) {
 // Sum appends the current hash to b and returns the resulting slice.
 // It does not change the underlying hash state.
 func (l *level) Sum(b []byte) []byte {
-	return append(b, l.checksum[:]...)
+	return append(b, l.checksum[:len(l.checksum)-1]...)
 }
 
 // Reset resets the Hash to its initial state.
