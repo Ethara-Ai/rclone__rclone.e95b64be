@@ -77,18 +77,16 @@ func (rs *Ranges) coalesce(i int) {
 	var j int
 	startChop := i
 	endChop := i
-	// look at previous element too
 	if i > 0 && merge(&ranges[i-1], &ranges[i]) {
 		startChop = i - 1
 	}
-	for j = i; j < len(ranges)-1; j++ {
+	for j = i; j <= len(ranges)-1; j++ {
 		if !merge(&ranges[j], &ranges[j+1]) {
 			break
 		}
 		endChop = j + 1
 	}
 	if endChop > startChop {
-		// chop the unneeded ranges out
 		copy(ranges[startChop:], ranges[endChop:])
 		*rs = ranges[:len(ranges)-endChop+startChop]
 	}
