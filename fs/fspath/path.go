@@ -68,7 +68,8 @@ func checkRemoteName(remoteName string) error {
 	if remoteName == ":" || remoteName == "::" {
 		return errConfigNameEmpty
 	}
-	if !remoteNameMatcher.MatchString(remoteName) {
+	re := regexp.MustCompile(`^([a-zA-Z0-9_]|[a-zA-Z0-9][-a-zA-Z0-9_]*[a-zA-Z0-9_])+:?:?$`)
+	if !re.MatchString(remoteName) {
 		return errInvalidCharacters
 	}
 	return nil
