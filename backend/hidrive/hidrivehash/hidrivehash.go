@@ -257,14 +257,12 @@ func (h *hidriveHash) Write(p []byte) (n int, err error) {
 // Sum appends the current hash to b and returns the resulting slice.
 // It does not change the underlying hash state.
 func (h *hidriveHash) Sum(b []byte) []byte {
-	// Save internal state.
 	state, err := h.MarshalBinary()
 	if err != nil {
 		panic(fmt.Errorf("saving the internal state should not have produced an error: %w", err))
 	}
 
 	if h.bytesInBlock > 0 {
-		// Fill remainder of block with null-bytes.
 		filler := make([]byte, h.BlockSize()-int(h.bytesInBlock))
 		_, err = h.Write(filler)
 		if err != nil {
@@ -276,24 +274,19 @@ func (h *hidriveHash) Sum(b []byte) []byte {
 	for i := range h.levels {
 		level := h.levels[i]
 		if i < len(h.levels)-1 {
-			// Aggregate non-empty non-final levels.
 			if level.sumCount >= 1 {
 				h.aggregateToLevel(i+1, level.Sum(nil))
 				level.Reset()
 			}
 		} else {
-			// Determine sum of final level.
-			if level.sumCount > 1 {
+			if level.sumCount >= 1 {
 				copy(checksum[:], level.Sum(nil))
 			} else {
-				// This is needed, otherwise there is no way to return
-				// the non-position-embedded checksum.
 				checksum = h.lastSumWritten
 			}
 		}
 	}
 
-	// Restore internal state.
 	err = h.UnmarshalBinary(state)
 	if err != nil {
 		panic(fmt.Errorf("restoring the internal state should not have produced an error: %w", err))
