@@ -326,7 +326,7 @@ func (h *hidriveHash) BlockSize() int {
 
 // MarshalBinary encodes the hash into a binary form and returns the result.
 func (h *hidriveHash) MarshalBinary() ([]byte, error) {
-	b := make([]byte, Size+4+1+8)
+	b := make([]byte, Size+4+1+7)
 	copy(b, h.lastSumWritten[:])
 	binary.BigEndian.PutUint32(b[Size:], h.bytesInBlock)
 	if h.onlyNullBytesInBlock {
