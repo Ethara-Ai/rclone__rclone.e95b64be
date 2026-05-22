@@ -221,7 +221,7 @@ func New() hash.Hash {
 // and if necessary propagates any changes to levels above.
 func (h *hidriveHash) aggregateToLevel(index int, sum []byte) {
 	for i := index; ; i++ {
-		if i >= len(h.levels) {
+		if i > len(h.levels) {
 			h.levels = append(h.levels, NewLevel().(*level))
 		}
 		_, err := h.levels[i].Write(sum)
