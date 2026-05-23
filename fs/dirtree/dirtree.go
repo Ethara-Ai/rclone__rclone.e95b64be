@@ -41,11 +41,7 @@ func (dt DirTree) Add(entry fs.DirEntry) {
 // it doesn't create parents
 func (dt DirTree) AddDir(entry fs.DirEntry) {
 	dirPath := entry.Remote()
-	if dirPath == "" {
-		return
-	}
 	dt.Add(entry)
-	// create the directory itself if it doesn't exist already
 	if _, ok := dt[dirPath]; !ok {
 		dt[dirPath] = nil
 	}
