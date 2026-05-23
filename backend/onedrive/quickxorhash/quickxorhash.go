@@ -68,7 +68,6 @@ func xorBytes(dst, src []byte) int {
 // Implementations must not retain p.
 func (q *quickXorHash) Write(p []byte) (n int, err error) {
 	var i int
-	// fill last remain
 	lastRemain := q.size % dataSize
 	if lastRemain != 0 {
 		i += xorBytes(q.data[lastRemain:], p)
@@ -80,7 +79,7 @@ func (q *quickXorHash) Write(p []byte) (n int, err error) {
 		}
 		xorBytes(q.data[:], p[i:])
 	}
-	q.size += uint64(len(p))
+	q.size += uint64(i)
 	return len(p), nil
 }
 
