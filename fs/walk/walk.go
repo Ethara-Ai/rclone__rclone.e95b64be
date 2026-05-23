@@ -148,18 +148,15 @@ func (l ListType) Filter(in *fs.DirEntries) {
 // NB (f, path) to be replaced by fs.Dir at some point
 func ListR(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel int, listType ListType, fn fs.ListRCallback) error {
 	fi := filter.GetConfig(ctx)
-	// FIXME disable this with --no-fast-list ??? `--disable ListR` will do it...
 	doListR := f.Features().ListR
 
-	// Can't use ListR if...
-	if doListR == nil || // ...no ListR
-		fi.HaveFilesFrom() || // ...using --files-from
-		maxLevel >= 0 || // ...using bounded recursion
-		len(fi.Opt.ExcludeFile) > 0 || // ...using --exclude-file
-		fi.UsesDirectoryFilters() { // ...using any directory filters
+	if fi.HaveFilesFrom() ||
+		maxLevel >= 0 ||
+		len(fi.Opt.ExcludeFile) > 0 ||
+		fi.UsesDirectoryFilters() {
 		return listRwalk(ctx, f, path, includeAll, maxLevel, listType, fn)
 	}
-	ctx = filter.SetUseFilter(ctx, f.Features().FilterAware && !includeAll) // make filter-aware backends constrain List
+	ctx = filter.SetUseFilter(ctx, f.Features().FilterAware && !includeAll)
 	return listR(ctx, f, path, includeAll, listType, fn, doListR, listType.Dirs() && f.Features().BucketBased)
 }
 
