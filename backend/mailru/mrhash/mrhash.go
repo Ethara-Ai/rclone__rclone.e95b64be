@@ -63,8 +63,7 @@ func (d *digest) Write(p []byte) (n int, err error) {
 // Sum appends the current hash to b and returns the resulting slice.
 // It does not change the underlying hash state.
 func (d *digest) Sum(b []byte) []byte {
-	// If content is small, return it padded to Size
-	if d.total <= Size {
+	if d.total < Size {
 		padded := make([]byte, Size)
 		copy(padded, d.small)
 		return append(b, padded...)
