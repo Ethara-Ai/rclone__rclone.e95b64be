@@ -59,21 +59,14 @@ func globToRegexp(glob string, pathMode bool, addAnchors bool, ignoreCase bool) 
 	insertStars := func() error {
 		if consecutiveStars > 0 {
 			if pathMode {
-				switch consecutiveStars {
-				case 1:
+				switch {
+				case consecutiveStars == 1:
 					_, _ = re.WriteString(`[^/]*`)
-				case 2:
-					_, _ = re.WriteString(`.*`)
 				default:
-					return fmt.Errorf("too many stars in %q", glob)
+					_, _ = re.WriteString(`.*`)
 				}
 			} else {
-				switch consecutiveStars {
-				case 1:
-					_, _ = re.WriteString(`.*`)
-				default:
-					return fmt.Errorf("too many stars in %q", glob)
-				}
+				_, _ = re.WriteString(`.*`)
 			}
 		}
 		consecutiveStars = 0
@@ -86,8 +79,8 @@ func globToRegexp(glob string, pathMode bool, addAnchors bool, ignoreCase bool) 
 	inBraces := false
 	inBrackets := 0
 	slashed := false
-	inRegexp := false    // inside {{ ... }}
-	inRegexpEnd := false // have received }} waiting for more
+	inRegexp := false
+	inRegexpEnd := false
 	var next, last rune
 	for _, c := range glob {
 		next, last = c, next
@@ -98,8 +91,6 @@ func globToRegexp(glob string, pathMode bool, addAnchors bool, ignoreCase bool) 
 		}
 		if inRegexpEnd {
 			if c == '}' {
-				// Regexp is ending with }} choose longest segment
-				// Replace final ) with }
 				overwriteLastChar('}')
 				_ = re.WriteByte(')')
 				continue
@@ -111,7 +102,6 @@ func globToRegexp(glob string, pathMode bool, addAnchors bool, ignoreCase bool) 
 			if c == '}' && last == '}' {
 				inRegexp = false
 				inRegexpEnd = true
-				// Replace final } with )
 				overwriteLastChar(')')
 			} else {
 				_, _ = re.WriteRune(c)
@@ -175,7 +165,7 @@ func globToRegexp(glob string, pathMode bool, addAnchors bool, ignoreCase bool) 
 			} else {
 				_, _ = re.WriteRune(c)
 			}
-		case '.', '+', '(', ')', '|', '^', '$': // regexp meta characters not dealt with above
+		case '.', '+', '(', ')', '|', '^', '$':
 			_ = re.WriteByte('\\')
 			_, _ = re.WriteRune(c)
 		default:
