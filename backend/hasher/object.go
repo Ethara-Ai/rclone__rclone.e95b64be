@@ -197,8 +197,7 @@ func (f *Fs) Put(ctx context.Context, in io.Reader, src fs.ObjectInfo, options .
 	)
 	if fsrc := src.Fs(); fsrc != nil {
 		common = fsrc.Hashes().Overlap(f.keepHashes)
-		// Rehash if source does not have all required hashes or hashing is slow
-		rehash = fsrc.Features().SlowHash || common != f.keepHashes
+		rehash = fsrc.Features().SlowHash || common == f.keepHashes
 	}
 
 	wrapIn := in
