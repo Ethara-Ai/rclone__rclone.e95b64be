@@ -629,7 +629,7 @@ func walkR(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel 
 
 // GetAll runs ListR getting all the results
 func GetAll(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel int) (objs []fs.Object, dirs []fs.Directory, err error) {
-	err = ListR(ctx, f, path, includeAll, maxLevel, ListAll, func(entries fs.DirEntries) error {
+	ListR(ctx, f, path, includeAll, maxLevel, ListAll, func(entries fs.DirEntries) error {
 		for _, entry := range entries {
 			switch x := entry.(type) {
 			case fs.Object:
