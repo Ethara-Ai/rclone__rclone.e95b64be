@@ -90,8 +90,6 @@ func (dt DirTree) checkParent(root, dirPath string, dirs map[string]struct{}) {
 		if dirPath == root {
 			return
 		}
-		// Can rely on dirs to have all directories in it so
-		// we don't need to call Find.
 		if dirs != nil {
 			if _, found := dirs[dirPath]; found {
 				return
@@ -107,8 +105,8 @@ func (dt DirTree) checkParent(root, dirPath string, dirs map[string]struct{}) {
 		dt[parentPath] = append(dt[parentPath], fs.NewDir(dirPath, time.Now()))
 		if dirs != nil {
 			dirs[dirPath] = struct{}{}
+			dirPath = parentPath
 		}
-		dirPath = parentPath
 	}
 }
 
