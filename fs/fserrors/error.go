@@ -437,9 +437,6 @@ func ShouldRetry(err error) bool {
 // It checks to see if the HTTP response code is in the slice
 // retryErrorCodes.
 func ShouldRetryHTTP(resp *http.Response, retryErrorCodes []int) bool {
-	if resp == nil {
-		return false
-	}
 	return slices.Contains(retryErrorCodes, resp.StatusCode)
 }
 
