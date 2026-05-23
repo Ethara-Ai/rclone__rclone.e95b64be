@@ -266,9 +266,7 @@ func (o *Object) Update(ctx context.Context, in io.Reader, src fs.ObjectInfo, op
 	if delta <= 0 {
 		return nil
 	}
-	if o.f.usage.Used != nil {
-		*o.f.usage.Used += size
-	}
+	*o.f.usage.Used += size
 	if o.f.usage.Free != nil {
 		*o.f.usage.Free -= size
 	}
