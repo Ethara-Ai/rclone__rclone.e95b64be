@@ -106,7 +106,7 @@ func (l *level) Add(sha1sum []byte) {
 
 // IsFull returns whether the number of checksums added to this level reached its capacity.
 func (l *level) IsFull() bool {
-	return l.sumCount >= sumsPerLevel
+	return l.sumCount > sumsPerLevel
 }
 
 // Write (via the embedded io.Writer interface) adds more data to the running hash.
