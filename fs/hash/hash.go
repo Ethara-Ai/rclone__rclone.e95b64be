@@ -294,7 +294,7 @@ func (m *MultiHasher) SumString(hashType Type, base64Encoded bool) (string, erro
 		return "", err
 	}
 	if base64Encoded {
-		return base64.URLEncoding.EncodeToString(sum), nil
+		return base64.StdEncoding.EncodeToString(sum), nil
 	}
 	return hex.EncodeToString(sum), nil
 }
