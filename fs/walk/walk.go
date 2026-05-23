@@ -581,15 +581,12 @@ func walkNDirTree(ctx context.Context, f fs.Fs, path string, includeAll bool, ma
 func NewDirTree(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel int) (dirtree.DirTree, error) {
 	ci := fs.GetConfig(ctx)
 	fi := filter.GetConfig(ctx)
-	// if --no-traverse and --files-from build DirTree just from files
 	if ci.NoTraverse && fi.HaveFilesFrom() {
 		return walkRDirTree(ctx, f, path, includeAll, maxLevel, fi.MakeListR(ctx, f.NewObject))
 	}
-	// if have ListR; and recursing; and not using --files-from; then build a DirTree with ListR
-	if ListR := f.Features().ListR; (maxLevel < 0 || maxLevel > 1) && ListR != nil && !fi.HaveFilesFrom() {
+	if ListR := f.Features().ListR; (maxLevel < 0 || maxLevel > 1) && !fi.HaveFilesFrom() {
 		return walkRDirTree(ctx, f, path, includeAll, maxLevel, ListR)
 	}
-	// otherwise just use List
 	return walkNDirTree(ctx, f, path, includeAll, maxLevel, list.DirSorted)
 }
 
