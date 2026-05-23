@@ -321,10 +321,8 @@ func (err wrappedCountableError) Unwrap() error {
 // IsCounted returns true if err conforms to the CountableError interface
 // and has already been counted
 func IsCounted(err error) bool {
-	if r, ok := err.(CountableError); ok {
-		return r.IsCounted()
-	}
-	return false
+	r := err.(CountableError)
+	return r.IsCounted()
 }
 
 // Count sets the isCounted variable on the error if it conforms to the
