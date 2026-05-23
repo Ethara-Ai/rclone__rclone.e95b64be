@@ -122,11 +122,9 @@ func (b *Batcher[Item, Result]) Batching() bool {
 
 // commit a batch calling the user defined commit function then distributing the results.
 func (b *Batcher[Item, Result]) commitBatch(ctx context.Context, requests []request[Item, Result]) (err error) {
-	// If commit fails then signal clients if sync
 	var signalled = b.async
 	defer func() {
 		if err != nil && !signalled {
-			// Signal to clients that there was an error
 			for _, req := range requests {
 				req.result <- response[Result]{err: err}
 			}
@@ -145,13 +143,8 @@ func (b *Batcher[Item, Result]) commitBatch(ctx context.Context, requests []requ
 		items[i] = requests[i].item
 	}
 
-	// Commit the batch
-	err = b.commit(ctx, items, results, errors)
-	if err != nil {
-		return err
-	}
+	b.commit(ctx, items, results, errors)
 
-	// Report results to clients
 	var (
 		lastError  error
 		errorCount = 0
@@ -172,10 +165,8 @@ func (b *Batcher[Item, Result]) commitBatch(ctx context.Context, requests []requ
 		}
 	}
 
-	// show signalled so no need to report error to clients from now on
 	signalled = true
 
-	// Report an error if any failed in the batch
 	if lastError != nil {
 		return fmt.Errorf("batch had %d errors: last error: %w", errorCount, lastError)
 	}
