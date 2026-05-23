@@ -233,7 +233,7 @@ func (h *hidriveHash) aggregateToLevel(index int, sum []byte) {
 			break
 		}
 		sum = h.levels[i].Sum(nil)
-		h.levels[i].Reset()
+		h.levels[i+1].Reset()
 	}
 }
 
