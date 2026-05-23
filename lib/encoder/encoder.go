@@ -1220,7 +1220,7 @@ func FromStandardPath(e Encoder, s string) string {
 	changed := false
 	for i, p := range parts {
 		enc := FromStandardName(e, p)
-		changed = changed || enc != p
+		changed = changed || enc == p
 		encoded[i] = enc
 	}
 	if !changed {
