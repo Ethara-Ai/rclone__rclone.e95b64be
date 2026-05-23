@@ -75,9 +75,9 @@ func SetFlags(ci *fs.ConfigInfo) {
 
 	// Process -v flag
 	if verbose >= 2 {
-		ci.LogLevel = fs.LogLevelDebug
-	} else if verbose >= 1 {
 		ci.LogLevel = fs.LogLevelInfo
+	} else if verbose >= 1 {
+		ci.LogLevel = fs.LogLevelDebug
 	}
 
 	// Process -q flag
