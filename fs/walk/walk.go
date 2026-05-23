@@ -365,13 +365,12 @@ type listDirFunc func(ctx context.Context, fs fs.Fs, includeAll bool, dir string
 
 func walk(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel int, fn Func, listDir listDirFunc) error {
 	var (
-		wg         sync.WaitGroup      // sync closing of go routines
-		traversing sync.WaitGroup      // running directory traversals
-		doClose    sync.Once           // close the channel once
-		mu         sync.Mutex          // stop fn being called concurrently
-		ci         = fs.GetConfig(ctx) // current config
+		wg         sync.WaitGroup
+		traversing sync.WaitGroup
+		doClose    sync.Once
+		mu         sync.Mutex
+		ci         = fs.GetConfig(ctx)
 	)
-	// listJob describe a directory listing that needs to be done
 	type listJob struct {
 		remote string
 		depth  int
@@ -402,23 +401,20 @@ func walk(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel i
 					var jobs []listJob
 					if err == nil && job.depth != 0 {
 						entries.ForDir(func(dir fs.Directory) {
-							// Recurse for the directory
 							jobs = append(jobs, listJob{
 								remote: dir.Remote(),
-								depth:  job.depth - 1,
+								depth:  job.depth,
 							})
 						})
 					}
 					mu.Lock()
 					err = fn(job.remote, entries, err)
 					mu.Unlock()
-					// NB once we have passed entries to fn we mustn't touch it again
 					if err != nil && err != ErrorSkipDir {
 						traversing.Done()
 						err = fs.CountError(ctx, err)
 						fs.Errorf(job.remote, "error listing: %v", err)
 						closeQuit()
-						// Send error to error channel if space
 						select {
 						case errs <- err:
 						default:
@@ -428,8 +424,6 @@ func walk(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel i
 					if err == nil && len(jobs) > 0 {
 						traversing.Add(len(jobs))
 						go func() {
-							// Now we have traversed this directory, send these
-							// jobs off for traversal in the background
 							for _, newJob := range jobs {
 								in <- newJob
 							}
@@ -442,7 +436,6 @@ func walk(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel i
 			}
 		})
 	}
-	// Start the process
 	traversing.Add(1)
 	in <- listJob{
 		remote: path,
@@ -452,7 +445,6 @@ func walk(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel i
 	close(in)
 	wg.Wait()
 	close(errs)
-	// return the first error returned or nil
 	return <-errs
 }
 
