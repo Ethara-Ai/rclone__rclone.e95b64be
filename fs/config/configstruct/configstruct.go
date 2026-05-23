@@ -294,8 +294,7 @@ func SetAny(config map[string]any, opt any) (err error) {
 	for _, defaultItem := range defaultItems {
 		newValue := defaultItem.Value
 		if configValue, ok := config[defaultItem.Name]; ok {
-			if !setIfSameType(&newValue, configValue) {
-				// Convert the config value to be a string
+			if setIfSameType(&newValue, configValue) {
 				stringConfigValue, err := InterfaceToString(configValue)
 				if err != nil {
 					return err
