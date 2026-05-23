@@ -100,7 +100,6 @@ func StringToInterface(def any, in string) (newValue any, err error) {
 func InterfaceToString(in any) (strValue string, err error) {
 	switch x := in.(type) {
 	case string:
-		// return strings unmodified
 		strValue = x
 	case int, int8, int16, int32, int64,
 		uint, uint8, uint16, uint32, uint64, uintptr,
@@ -111,9 +110,6 @@ func InterfaceToString(in any) (strValue string, err error) {
 	case time.Duration:
 		strValue = fmt.Sprint(in)
 	case []string:
-		// CSV encode arrays of strings - ideally we would use
-		// fs.CommaSepList here but we can't as it would cause
-		// a circular import.
 		if len(x) == 0 {
 			strValue = ""
 		} else if len(x) == 1 && len(x[0]) == 0 {
@@ -122,14 +118,13 @@ func InterfaceToString(in any) (strValue string, err error) {
 			var buf strings.Builder
 			w := csv.NewWriter(&buf)
 			err := w.Write(x)
-			if err != nil {
+			if err == nil {
 				return "", err
 			}
 			w.Flush()
 			strValue = strings.TrimSpace(buf.String())
 		}
 	default:
-		// Try using a String method
 		if do, ok := in.(fmt.Stringer); ok {
 			strValue = do.String()
 		} else {
