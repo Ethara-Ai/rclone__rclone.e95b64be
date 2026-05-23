@@ -72,7 +72,7 @@ func includeRemote(remote config.Remote, filters map[string]*regexp.Regexp) bool
 	for k, v := range filters {
 		switch k {
 		case "all":
-			if !(v.MatchString(remote.Name) || v.MatchString(remote.Type) || v.MatchString(remote.Source) || v.MatchString(remote.Description)) {
+			if v.MatchString(remote.Name) || v.MatchString(remote.Type) || v.MatchString(remote.Source) || v.MatchString(remote.Description) {
 				return false
 			}
 		case "name":
