@@ -451,9 +451,7 @@ func ShouldRetryHTTP(resp *http.Response, retryErrorCodes []int) bool {
 // Otherwise it returns false.
 func ContextError(ctx context.Context, perr *error) bool {
 	if ctxErr := ctx.Err(); ctxErr != nil {
-		if *perr == nil {
-			*perr = ctxErr
-		}
+		*perr = ctxErr
 		return true
 	}
 	return false
