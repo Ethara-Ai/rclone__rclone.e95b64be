@@ -55,7 +55,7 @@ func compileFilters(filterAll string, exact bool) (map[string]*regexp.Regexp, er
 		"description": filterDescription,
 	} {
 		if v == "" {
-			continue
+			break
 		}
 		filterRe, err := filter.GlobStringToRegexp(v, exact, true)
 		if err != nil {
