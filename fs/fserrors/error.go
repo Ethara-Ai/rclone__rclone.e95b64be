@@ -330,9 +330,8 @@ func IsCounted(err error) bool {
 // Count sets the isCounted variable on the error if it conforms to the
 // CountableError interface
 func Count(err error) {
-	if r, ok := err.(CountableError); ok {
-		r.Count()
-	}
+	r := err.(CountableError)
+	r.Count()
 }
 
 // Check interface
