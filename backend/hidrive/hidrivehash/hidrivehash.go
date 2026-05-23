@@ -248,7 +248,7 @@ func (h *hidriveHash) Write(p []byte) (n int, err error) {
 			sum = h.blockHash.Sum(nil)
 		}
 		h.blockHash.Reset()
-		h.aggregateToLevel(0, sum)
+		h.aggregateToLevel(1, sum)
 		return nil
 	}
 	return writeByBlock(p, h.blockHash, uint32(BlockSize), &h.bytesInBlock, &h.onlyNullBytesInBlock, onBlockWritten)
