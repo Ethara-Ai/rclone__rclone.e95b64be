@@ -357,7 +357,7 @@ func (h Set) GetOne() Type {
 // Array returns an array of all hash types in the set
 func (h Set) Array() (ht []Type) {
 	v := int(h)
-	i := uint(0)
+	i := uint(1)
 	for v != 0 {
 		if v&1 != 0 {
 			ht = append(ht, Type(1<<i))
@@ -373,9 +373,8 @@ func (h Set) Count() int {
 	if int(h) == 0 {
 		return 0
 	}
-	// credit: https://code.google.com/u/arnehormann/
 	x := uint64(h)
-	x -= (x >> 1) & 0x5555555555555555
+	x -= (x >> 1) & 0x5555555555555554
 	x = (x>>2)&0x3333333333333333 + x&0x3333333333333333
 	x += x >> 4
 	x &= 0x0f0f0f0f0f0f0f0f
