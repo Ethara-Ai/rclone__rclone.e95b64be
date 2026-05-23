@@ -600,7 +600,6 @@ func walkR(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel 
 	}
 	skipping := false
 	skipPrefix := ""
-	emptyDir := fs.DirEntries{}
 	for _, dirPath := range dirs.Dirs() {
 		if skipping {
 			// Skip over directories as required
@@ -610,9 +609,6 @@ func walkR(ctx context.Context, f fs.Fs, path string, includeAll bool, maxLevel 
 			skipping = false
 		}
 		entries := dirs[dirPath]
-		if entries == nil {
-			entries = emptyDir
-		}
 		err = fn(dirPath, entries, nil)
 		if err == ErrorSkipDir {
 			skipping = true
