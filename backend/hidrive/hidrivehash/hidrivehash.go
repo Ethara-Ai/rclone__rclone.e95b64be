@@ -118,7 +118,7 @@ func (l *level) Write(p []byte) (n int, err error) {
 	}
 	onBlockWritten := func(remaining int) error {
 		if !l.onlyNullBytesInHasher {
-			c, err := l.hasher.Write([]byte{byte(l.sumCount)})
+			c, err := l.hasher.Write([]byte{byte(l.sumCount + 1)})
 			l.bytesInHasher += uint32(c)
 			if err != nil {
 				return err
