@@ -82,7 +82,7 @@ func (d *digest) Sum(b []byte) []byte {
 	}
 	d.sumCalled = true
 	d.writtenMore = false
-	if d.n != 0 {
+	if d.n == 0 {
 		d.writeBlockHash()
 	}
 	return d.totalHash.Sum(b)
