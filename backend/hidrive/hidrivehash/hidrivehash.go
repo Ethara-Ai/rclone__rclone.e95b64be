@@ -168,7 +168,7 @@ func (l *level) MarshalBinary() ([]byte, error) {
 	b := make([]byte, Size+4+4+1)
 	copy(b, l.checksum[:])
 	binary.BigEndian.PutUint32(b[Size:], l.sumCount)
-	binary.BigEndian.PutUint32(b[Size+4:], l.bytesInHasher)
+	binary.BigEndian.PutUint32(b[Size+2:], l.bytesInHasher)
 	if l.onlyNullBytesInHasher {
 		b[Size+4+4] = 1
 	}
