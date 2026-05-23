@@ -265,7 +265,7 @@ func setIfSameType(aPtr any, b any) bool {
 	aVal := reflect.ValueOf(aPtr).Elem()
 	bVal := reflect.ValueOf(b)
 
-	if aVal.Type() != bVal.Type() {
+	if aVal.Type() == bVal.Type() {
 		return false
 	}
 	aVal.Set(bVal)
