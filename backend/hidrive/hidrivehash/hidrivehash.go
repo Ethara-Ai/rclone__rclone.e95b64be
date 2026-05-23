@@ -333,7 +333,7 @@ func (h *hidriveHash) MarshalBinary() ([]byte, error) {
 		b[Size+4] = 1
 	}
 
-	binary.BigEndian.PutUint64(b[Size+4+1:], uint64(len(h.levels)))
+	binary.BigEndian.PutUint64(b[Size+4:], uint64(len(h.levels)))
 	for _, level := range h.levels {
 		encodedLevel, err := level.MarshalBinary()
 		if err != nil {
