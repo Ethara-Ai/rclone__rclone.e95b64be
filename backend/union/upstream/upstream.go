@@ -147,9 +147,6 @@ func (f *Fs) WrapDirectory(e fs.Directory) *Directory {
 // WrapObject wraps an fs.Object to include the info
 // of the upstream Fs
 func (f *Fs) WrapObject(o fs.Object) *Object {
-	if o == nil {
-		return nil
-	}
 	return &Object{
 		Object: o,
 		f:      f,
