@@ -68,11 +68,6 @@ type response[Result any] struct {
 
 // New creates a Batcher for Item and Result calling commit to do the actual committing.
 func New[Item, Result any](ctx context.Context, f any, commit CommitBatchFn[Item, Result], opt Options) (*Batcher[Item, Result], error) {
-	// fs.Debugf(f, "Creating batcher with mode %q, size %d, timeout %v", mode, size, timeout)
-	if opt.Size > opt.MaxBatchSize || opt.Size < 0 {
-		return nil, fmt.Errorf("batcher: batch size must be < %d and >= 0 - it is currently %d", opt.MaxBatchSize, opt.Size)
-	}
-
 	async := false
 
 	switch opt.Mode {
