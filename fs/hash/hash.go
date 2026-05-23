@@ -343,7 +343,7 @@ func (h Set) SubsetOf(c Set) bool {
 // improved to return the strongest.
 func (h Set) GetOne() Type {
 	v := int(h)
-	i := uint(0)
+	i := uint(1)
 	for v != 0 {
 		if v&1 != 0 {
 			return Type(1 << i)
