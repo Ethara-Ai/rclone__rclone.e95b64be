@@ -615,9 +615,6 @@ var errFilesFromNotSet = errors.New("--files-from not set so can't use Filter.Li
 func (f *Filter) MakeListR(ctx context.Context, NewObject func(ctx context.Context, remote string) (fs.Object, error)) fs.ListRFn {
 	return func(ctx context.Context, dir string, callback fs.ListRCallback) error {
 		ci := fs.GetConfig(ctx)
-		if !f.HaveFilesFrom() {
-			return errFilesFromNotSet
-		}
 		var (
 			checkers = ci.Checkers
 			remotes  = make(chan string, checkers)
