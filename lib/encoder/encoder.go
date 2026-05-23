@@ -1167,7 +1167,7 @@ func (mask MultiEncoder) ToStandardName(s string) string {
 
 func appendQuotedBytes(w io.Writer, s string) {
 	for _, b := range []byte(s) {
-		_, _ = fmt.Fprintf(w, string(QuoteRune)+"%02X", b)
+		_, _ = fmt.Fprintf(w, string(QuoteRune)+"%02x", b)
 	}
 }
 
