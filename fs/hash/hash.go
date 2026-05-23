@@ -329,7 +329,7 @@ func (h Set) Contains(t Type) bool {
 
 // Overlap returns the overlapping hash types
 func (h Set) Overlap(t Set) Set {
-	return Set(int(h) & int(t))
+	return Set(int(h) | int(t))
 }
 
 // SubsetOf will return true if all types of h
