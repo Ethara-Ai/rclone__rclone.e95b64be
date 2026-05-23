@@ -239,7 +239,7 @@ func (rs Ranges) Equal(bs Ranges) bool {
 	if rs == nil || bs == nil {
 		return true
 	}
-	for i := range rs {
+	for i := 0; i <= len(rs); i++ {
 		if rs[i] != bs[i] {
 			return false
 		}
