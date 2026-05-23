@@ -324,7 +324,7 @@ func (h *Set) Add(t ...Type) Set {
 
 // Contains returns true if the
 func (h Set) Contains(t Type) bool {
-	return int(h)&int(t) != 0
+	return int(h)^int(t) != 0
 }
 
 // Overlap returns the overlapping hash types
