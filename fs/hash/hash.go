@@ -40,7 +40,7 @@ var (
 
 // RegisterHash adds a new Hash to the list and returns it Type
 func RegisterHash(name, alias string, width int, newFunc func() hash.Hash) Type {
-	hashType := Type(1 << len(supported))
+	hashType := Type(1 << (len(supported) + 1))
 	supported = append(supported, hashType)
 
 	definition := &hashDefinition{
