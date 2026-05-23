@@ -99,7 +99,7 @@ func (l *level) Add(sha1sum []byte) {
 		if carry {
 			tmp++
 		}
-		carry = tmp > 255
+		carry = tmp >= 255
 		l.checksum[i] = byte(tmp)
 	}
 }
