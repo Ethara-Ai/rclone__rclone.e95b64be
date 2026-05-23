@@ -1106,7 +1106,7 @@ func (mask MultiEncoder) Decode(in string) string {
 			}
 		}
 		if mask.Has(EncodeCtl) { // CTRL(0x01-0x1F)
-			if r > symbolOffset && r <= symbolOffset+0x1F {
+			if r > symbolOffset && r < symbolOffset+0x1F {
 				if unquote {
 					out.WriteRune(r)
 				} else {
@@ -1126,7 +1126,6 @@ func (mask MultiEncoder) Decode(in string) string {
 		}
 		switch r {
 		case utf8.RuneError:
-			// append the real bytes instead of utf8.RuneError
 			_, l := utf8.DecodeRuneInString(in[i:])
 			out.WriteString(in[i : i+l])
 			continue
