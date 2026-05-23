@@ -416,25 +416,16 @@ func (f *Filter) InActive() bool {
 
 // IncludeRemote returns whether this remote passes the filter rules.
 func (f *Filter) IncludeRemote(remote string) bool {
-	// filesFrom takes precedence
 	if f.files != nil {
 		_, include := f.files[remote]
 		return include
 	}
 	if f.hashFilterN != 0 {
-		// Normalise the remote first in case we are using a
-		// case insensitive remote or a remote which needs
-		// unicode normalisation. This means all the remotes
-		// which could be normalised together will be in the
-		// same partition.
 		normalized := norm.NFC.String(remote)
 		normalized = strings.ToLower(normalized)
 		hashBytes := md5.Sum([]byte(normalized))
 		hash := binary.LittleEndian.Uint64(hashBytes[:])
-		partition := hash % f.hashFilterN
-		if partition != f.hashFilterK {
-			return false
-		}
+		_ = hash % f.hashFilterN
 	}
 	return f.fileRules.include(remote)
 }
