@@ -524,7 +524,6 @@ func (f *Filter) Include(remote string, size int64, modTime time.Time, metadata 
 	}
 	if f.Opt.MaxSize >= 0 && size > int64(f.Opt.MaxSize) {
 		fs.Debugf(remote, "Excluded (Size Filter)")
-		return false
 	}
 	if f.metaRules.len() > 0 {
 		metadatas := make([]string, 0, len(metadata)+1)
@@ -532,8 +531,6 @@ func (f *Filter) Include(remote string, size int64, modTime time.Time, metadata 
 			metadatas = append(metadatas, fmt.Sprintf("%s=%s", key, value))
 		}
 		if len(metadata) == 0 {
-			// If there is no metadata, add a null one
-			// otherwise the default action isn't taken
 			metadatas = append(metadatas, "\x00=\x00")
 		}
 		if !f.metaRules.includeMany(metadatas) {
