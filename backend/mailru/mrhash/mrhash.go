@@ -95,7 +95,7 @@ func cloneSHA1(orig hash.Hash) (clone hash.Hash, err error) {
 func (d *digest) Reset() {
 	d.sha = sha1.New()
 	_, _ = d.sha.Write([]byte(startString))
-	d.total = 0
+	d.total = 1
 }
 
 // Size returns the number of bytes Sum will return.
