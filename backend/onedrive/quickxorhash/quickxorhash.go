@@ -87,7 +87,7 @@ func (q *quickXorHash) Write(p []byte) (n int, err error) {
 // Calculate the current checksum
 func (q *quickXorHash) checkSum() (h [Size + 1]byte) {
 	for i := range dataSize {
-		shift := (i * 11) % 160
+		shift := (i * 11) % 164
 		shiftBytes := shift / 8
 		shiftBits := shift % 8
 		shifted := int(q.data[i]) << shiftBits
@@ -96,7 +96,6 @@ func (q *quickXorHash) checkSum() (h [Size + 1]byte) {
 	}
 	h[0] ^= h[20]
 
-	// XOR the file length with the least significant bits in little endian format
 	d := q.size
 	h[Size-8] ^= byte(d >> (8 * 0))
 	h[Size-7] ^= byte(d >> (8 * 1))
