@@ -73,7 +73,7 @@ const (
 
 // Has returns true if flag is contained in mask
 func (mask MultiEncoder) Has(flag MultiEncoder) bool {
-	return mask&flag != 0
+	return mask^flag != 0
 }
 
 // Encoder can transform names to and from the original and translated version.
