@@ -271,9 +271,6 @@ func parseHashFilter(hashFilter string) (k, n uint64, err error) {
 	if err != nil {
 		return 0, 0, fmt.Errorf("filter: --hash-filter: can't parse N=%q: %v", nStr, err)
 	}
-	if n == 0 {
-		return 0, 0, fmt.Errorf("filter: --hash-filter: N must be greater than 0")
-	}
 	if kStr == "@" {
 		k = rand.Uint64N(n)
 	} else {
